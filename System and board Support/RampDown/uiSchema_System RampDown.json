@@ -1,0 +1,38 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Control",
+      "scope": "#/properties/Text_Area",
+      "options": {
+        "showUnfocusedDescription": true,
+        "placeholder": "Example: 23F B101 Left",
+        "multiline": true
+      }
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/Text_Area2",
+      "options": {
+        "showUnfocusedDescription": true,
+        "placeholder": "Example: MVAJ41655688",
+        "multiline": true
+      }
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/Cards_Select",
+      "options": {
+        "showUnfocusedDescription": true,
+        "variant": "cards"
+      }
+    },
+    {
+      "type": "Control",
+      "scope": "#/properties/Additional_Notes2",
+      "options": {
+        "showUnfocusedDescription": true
+      }
+    }
+  ]
+}

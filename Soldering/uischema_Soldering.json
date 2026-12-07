@@ -1,0 +1,482 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "Category of rework",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Cards_Select2",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "Soldering bench and tools report",
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Rework Room Tool Issue & Material Shortage Report",
+          "elements": [
+            {
+              "type": "HorizontalLayout",
+              "label": "Columns",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Cards_Select8",
+                  "options": {
+                    "showUnfocusedDescription": true,
+                    "variant": "cards"
+                  }
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Cards_Select9",
+                  "options": {
+                    "showUnfocusedDescription": true,
+                    "variant": "cards"
+                  },
+                  "rule": {
+                    "effect": "SHOW",
+                    "condition": {
+                      "scope": "#",
+                      "schema": {
+                        "properties": {
+                          "Cards_Select8": {
+                            "const": "22F"
+                          }
+                        },
+                        "required": [
+                          "Cards_Select8"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Cards_Select10",
+                  "options": {
+                    "showUnfocusedDescription": true,
+                    "variant": "cards"
+                  },
+                  "rule": {
+                    "effect": "SHOW",
+                    "condition": {
+                      "scope": "#",
+                      "schema": {
+                        "properties": {
+                          "Cards_Select8": {
+                            "const": "21F"
+                          }
+                        },
+                        "required": [
+                          "Cards_Select8"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ],
+              "options": {
+                "gridSpans": [
+                  4,
+                  4,
+                  4
+                ]
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Area7",
+              "options": {
+                "showUnfocusedDescription": true,
+                "multiline": true
+              }
+            }
+          ]
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select2": {
+                "const": "Rework Room Tool Issue & Material Shortage Report"
+              }
+            },
+            "required": [
+              "Cards_Select2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Rework Request Details\t",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Select",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Rework Instruction Provided"
+          }
+        },
+        {
+          "type": "Label",
+          "text": "您已確認附上清晰完整的返工指示 , 可以在下方  \"Detail  Rework Instructions\" 欄位補充想要的說明或可以填上\"reference documents\"　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　You have attached the rework instructions. If needed, add more details in the \"Detail Rework Instructions\" field or enter \"Reference Documents\".",
+          "options": {
+            "variant": "callout",
+            "colorScheme": "warning"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Select": {
+                    "const": "Yes"
+                  }
+                },
+                "required": [
+                  "Select"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Label",
+          "text": "(1) 請在 下方 \"Component information\" 欄位 提供與您返工相關的詳細物料清單\n      Please provide the detailed BOM  involved in your rework\n(2) 請在下方  \"Detail  Rework Instructions\" 欄位 提供進一步的返工說明，或貼上圖片，以便詳細描述返工要求\n      Please provide further rework instructions or attach images to describe the rework requirements in detail",
+          "options": {
+            "variant": "callout",
+            "colorScheme": "success"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Select": {
+                    "const": "No"
+                  }
+                },
+                "required": [
+                  "Select"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Group",
+          "label": "Component information",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Area2",
+              "options": {
+                "showUnfocusedDescription": true,
+                "multiline": true
+              }
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Select": {
+                    "const": "No"
+                  }
+                },
+                "required": [
+                  "Select"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Additional_Notes3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "請提供進一步的返工說 與 要求"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "Select": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "Select"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "Select": {
+                        "const": "No"
+                      }
+                    },
+                    "required": [
+                      "Select"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select2": {
+                "const": "Rework service"
+              }
+            },
+            "required": [
+              "Cards_Select2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Additional Information Required",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Date2",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Group",
+          "label": "Responsible Owner",
+          "elements": [
+            {
+              "type": "HorizontalLayout",
+              "label": "Columns",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Checkbox3"
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Text_Field",
+                  "options": {
+                    "showUnfocusedDescription": true
+                  },
+                  "rule": {
+                    "effect": "SHOW",
+                    "condition": {
+                      "scope": "#",
+                      "schema": {
+                        "properties": {
+                          "Checkbox3": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "Checkbox3"
+                        ]
+                      }
+                    }
+                  }
+                }
+              ],
+              "options": {
+                "gridSpans": [
+                  6,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "On-Bench Support ",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/Checkbox"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Area4",
+              "options": {
+                "showUnfocusedDescription": true,
+                "multiline": true
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Checkbox": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "Checkbox"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Area5",
+              "options": {
+                "showUnfocusedDescription": true,
+                "multiline": true
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Checkbox": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "Checkbox"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Board Delivery Confirmation",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/Checkbox2"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Cards_Select",
+              "options": {
+                "showUnfocusedDescription": true,
+                "variant": "cards"
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Checkbox2": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "Checkbox2"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "Label",
+              "text": "返工室在哪? / Where is the rework room?",
+              "options": {
+                "heading": "Share Rework Room",
+                "variant": "callout",
+                "colorScheme": "purple",
+                "link": {
+                  "text": "Click here",
+                  "href": "https://intel.sharepoint.com/sites/twlab/SitePages/Environmental%20Health%20and%20Safety/Joint%20Rework%20Service%20Center.aspx#where-to-deliver-your-board-for-rework-after-ticket-submission"
+                }
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Cards_Select": {
+                        "enum": [
+                          "22F B004",
+                          "21 B067"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "Cards_Select"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Label",
+          "text": "如何批量申請重複的工單? / How to submit the duplicate ticket?",
+          "options": {
+            "heading": "Duplicate ticket",
+            "variant": "callout",
+            "colorScheme": "custom",
+            "customColor": "#1769AA",
+            "link": {
+              "text": "Click here",
+              "href": "https://intel.sharepoint.com/sites/twlab/SitePages/Environmental%20Health%20and%20Safety/Joint%20Rework%20Service%20Center.aspx#bulk-ticket-submit"
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select2": {
+                "const": "Rework service"
+              }
+            },
+            "required": [
+              "Cards_Select2"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "type": "object",
+  "properties": {
+    "Cards_Select": {
+      "type": "string",
+      "title": "Please select the service type you would like to request.",
+      "minLength": 1,
+      "enum": [
+        "SUT OS installation",
+        "Key parts Add/Remove/Change",
+        "iConsole related request",
+        "Others"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "SUT OS installation",
+          "label": "SUT OS installation",
+          "subtitle": "OS installation for RP"
+        },
+        {
+          "value": "Key parts Add/Remove/Change",
+          "label": "Key parts Add/Remove/Change",
+          "subtitle": "CPU, DIMM, PCIe Card, Disk ...etc"
+        },
+        {
+          "value": "iConsole related request",
+          "label": "iConsole related request",
+          "subtitle": "Onboarding, Re-onboard, Off-board, Change system owner ...etc"
+        },
+        {
+          "value": "Others",
+          "label": "Others",
+          "subtitle": "Depending on your needs, the service scope of the PSE Lab team may not necessarily be able to support."
+        }
+      ]
+    },
+    "Text_Area": {
+      "type": "string",
+      "title": "Location of your system",
+      "minLength": 1
+    },
+    "Text_Area2": {
+      "type": "string",
+      "title": "Location of all the necessary key parts",
+      "minLength": 1
+    },
+    "Text_Area6": {
+      "type": "string",
+      "title": "Location of your system",
+      "minLength": 1
+    },
+    "Cards_Select_For_OS_Install_Check_Have_Disk": {
+      "type": "string",
+      "title": " Is the disk already installed on the SUT now?",
+      "minLength": 1,
+      "enum": [
+        "Yes",
+        "No",
+        "Don't have available disk"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Yes",
+          "label": "Yes"
+        },
+        {
+          "value": "No",
+          "label": "No"
+        },
+        {
+          "value": "Don't have available disk",
+          "label": "Don't have available disk"
+        }
+      ]
+    },
+    "Text_Area5": {
+      "type": "string",
+      "title": "Location of the disk",
+      "minLength": 1
+    },
+    "Checkbox": {
+      "type": "boolean",
+      "title": "I acknowledge"
+    },
+    "Text_Field": {
+      "type": "string",
+      "title": "Download link / path of your image file",
+      "minLength": 1
+    },
+    "Text_Field2": {
+      "type": "string",
+      "title": "Hostname",
+      "minLength": 1
+    },
+    "Text_Field6": {
+      "type": "string",
+      "title": "Username"
+    },
+    "Text_Field7": {
+      "type": "string",
+      "title": "Password"
+    },
+    "Cards_Select3": {
+      "type": "string",
+      "title": "Service Type",
+      "minLength": 1,
+      "enum": [
+        "Onboard a new system to iConsole",
+        "Re-onboard a existing iConsole system record",
+        "Offboard system record from iConsole"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Onboard a new system to iConsole",
+          "label": "Onboard a new system to iConsole",
+          "subtitle": "For new system onboarding"
+        },
+        {
+          "value": "Re-onboard a existing iConsole system record",
+          "label": "Re-onboard a existing iConsole system record",
+          "subtitle": "For the onboarded system with new hardware changed"
+        },
+        {
+          "value": "Offboard system record from iConsole",
+          "label": "Offboard system record from iConsole",
+          "subtitle": "For remove the existing system from iConsole"
+        }
+      ]
+    },
+    "Text_Area7": {
+      "type": "string",
+      "title": "Location of your system",
+      "minLength": 1
+    },
+    "Text_Field8": {
+      "type": "string",
+      "title": "Hostname on iConsole Web",
+      "minLength": 15,
+      "maxLength": 15,
+      "pattern": "^[A-z0-9]+$"
+    },
+    "Checkbox3": {
+      "type": "boolean",
+      "title": "I agree that any non-routine requests require the user to provide a BKM or on-site support."
+    },
+    "Checkbox2": {
+      "type": "boolean",
+      "title": "I confirm that I have provided all necessary information required, including but not limited to: specific requirements, system location, key parts location, environment variables, environment requirements, etc."
+    },
+    "Additional_Notes4": {
+      "type": "string",
+      "title": "Additional Description",
+      "format": "html",
+      "minLength": 1
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Update System",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option2"
+          }
+        },
+        "required": [
+          "Cards_Select"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area6",
+          "Cards_Select_For_OS_Install_Check_Have_Disk",
+          "Text_Field",
+          "Text_Field2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option2"
+          },
+          "Cards_Select_For_OS_Install_Check_Have_Disk": {
+            "const": "option2"
+          }
+        },
+        "required": [
+          "Cards_Select",
+          "Cards_Select_For_OS_Install_Check_Have_Disk"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area5"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option2"
+          },
+          "Cards_Select_For_OS_Install_Check_Have_Disk": {
+            "const": "option3"
+          }
+        },
+        "required": [
+          "Cards_Select",
+          "Cards_Select_For_OS_Install_Check_Have_Disk"
+        ]
+      },
+      "then": {
+        "required": [
+          "Checkbox"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option3"
+          }
+        },
+        "required": [
+          "Cards_Select"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area",
+          "Text_Area2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option4"
+          }
+        },
+        "required": [
+          "Cards_Select"
+        ]
+      },
+      "then": {
+        "required": [
+          "Cards_Select3",
+          "Text_Area7"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option4"
+          },
+          "Cards_Select3": {
+            "enum": [
+              "option2",
+              "option3"
+            ]
+          }
+        },
+        "required": [
+          "Cards_Select",
+          "Cards_Select3"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Field8"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "Cards_Select",
+    "Checkbox3",
+    "Checkbox2"
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "Service_Type",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Cards_Select",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "For_Device",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "The location of your system. EX: 23F B67 Left",
+            "multiline": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area2",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Where're the system or necessary key parts?",
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select": {
+                "const": "Key parts Add/Remove/Change"
+              }
+            },
+            "required": [
+              "Cards_Select"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "For_OS_Install",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area6",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "The location of your system. EX: 23F B67 Left",
+            "multiline": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Cards_Select_For_OS_Install_Check_Have_Disk",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area5",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Find user xxx to get the disk / Disk is at 23F B456 Table",
+            "multiline": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select_For_OS_Install_Check_Have_Disk": {
+                    "const": "No"
+                  }
+                },
+                "required": [
+                  "Cards_Select_For_OS_Install_Check_Have_Disk"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "VerticalLayout",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select_For_OS_Install_Check_Have_Disk": {
+                    "const": "Don't have available disk"
+                  }
+                },
+                "required": [
+                  "Cards_Select_For_OS_Install_Check_Have_Disk"
+                ]
+              }
+            }
+          },
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Please check with the inventory team to confirm if there are any available disks first.",
+              "options": {
+                "labelStyle": {
+                  "color": "#ff0000",
+                  "fontSize": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Checkbox",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select_For_OS_Install_Check_Have_Disk": {
+                    "const": "Don't have available disk"
+                  }
+                },
+                "required": [
+                  "Cards_Select_For_OS_Install_Check_Have_Disk"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Group",
+          "label": "Operating System info",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field2",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field6",
+              "options": {
+                "showUnfocusedDescription": true,
+                "placeholder": "Optional - The default username would be: root / intel"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field7",
+              "options": {
+                "showUnfocusedDescription": true,
+                "placeholder": "Optional - The default password would be: intel@123"
+              }
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select": {
+                    "const": "SUT OS installation"
+                  }
+                },
+                "required": [
+                  "Cards_Select"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select": {
+                "const": "SUT OS installation"
+              }
+            },
+            "required": [
+              "Cards_Select"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "For_iConsole",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Cards_Select3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area7",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "The location of your system. EX: 23F B67 Left",
+            "multiline": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field8",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: TW00116L01H0067"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select3": {
+                    "enum": [
+                      "option2",
+                      "option3"
+                    ]
+                  }
+                },
+                "required": [
+                  "Cards_Select3"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "Cards_Select": {
+                "const": "iConsole related request"
+              }
+            },
+            "required": [
+              "Cards_Select"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "For_additional",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Checkbox3"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Checkbox2"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Additional_Notes4",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ]
+    }
+  ]
+}

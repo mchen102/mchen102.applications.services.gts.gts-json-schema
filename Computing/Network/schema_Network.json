@@ -1,0 +1,1496 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "SED Network Request",
+  "properties": {
+    "Text_Field6": {
+      "type": "string",
+      "title": "Requested by",
+      "minLength": 8,
+      "maxLength": 8,
+      "pattern": "^[0-9]"
+    },
+    "Text_Field7": {
+      "type": "string",
+      "title": "Requested for",
+      "minLength": 8,
+      "maxLength": 8,
+      "pattern": "^[0-9]"
+    },
+    "networkService": {
+      "type": "string",
+      "title": "Network Service Request Type  ( Select one of the services)",
+      "minLength": 1,
+      "enum": [
+        "Request-SED",
+        "Request-Firewall",
+        "Request-Port-Active",
+        "Request-Access-Switch-Installation",
+        "Request-Reconnect-System",
+        "Reconfigure the network port",
+        "Request DHCP Reservation",
+        "Request DNS"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Request-SED",
+          "label": "Request SED",
+          "subtitle": "Provide direct Internet access for business purposes"
+        },
+        {
+          "value": "Request-Firewall",
+          "label": "Request Firewall",
+          "subtitle": "Submit Lab firewall request or report a firewall issue"
+        },
+        {
+          "value": "Request-Port-Active",
+          "label": "Request Port Active",
+          "subtitle": "Activate a LAB network port"
+        },
+        {
+          "value": "Request-Access-Switch-Installation",
+          "label": "Request a LAB Access Switch Installation",
+          "subtitle": "Request for IT-Supported Switch Installation"
+        },
+        {
+          "value": "Request-Reconnect-System",
+          "label": "Request Reconnect System",
+          "subtitle": "Reconnect systems following security enforcement disconnect"
+        },
+        {
+          "value": "Reconfigure the network port",
+          "label": "Reconfigure the network port",
+          "subtitle": "To assign the correct subnet & VLANID"
+        },
+        {
+          "value": "Request DHCP Reservation",
+          "label": "Request DHCP Reservation",
+          "subtitle": "Request Static IP for Lab system"
+        },
+        {
+          "value": "Request DNS",
+          "label": "Request DNS",
+          "subtitle": "Request DNS for Lab system"
+        }
+      ]
+    },
+    "requestType": {
+      "type": "string",
+      "title": "Request Type",
+      "minLength": 1,
+      "enum": [
+        "Create-New-SED",
+        "Retire-SED",
+        "Update-SED"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Create-New-SED",
+          "label": "Create New SED",
+          "subtitle": "Request a new SED network"
+        },
+        {
+          "value": "Retire-SED",
+          "label": "Retire SED",
+          "subtitle": "Decommission an existing SED"
+        },
+        {
+          "value": "Update-SED",
+          "label": "Update SED",
+          "subtitle": "Change owners, firewall rules, MAC, port forwarding, or TO of an existing SED"
+        }
+      ]
+    },
+    "newSed": {
+      "type": "object",
+      "properties": {
+        "ownershipLocation": {
+          "type": "object",
+          "properties": {
+            "responsibleOwner": {
+              "type": "string",
+              "title": "Responsible Owner WWID",
+              "description": "Note : Responsible Owner  is the person accountable for this SED and its ongoing compliance / 負責此項 SED 及其持續合規性的人員",
+              "minLength": 8,
+              "maxLength": 8,
+              "pattern": "^[0-9]+$"
+            },
+            "secondaryOwner": {
+              "type": "string",
+              "title": "Secondary Owner WWID",
+              "description": "Note : Secondary Owner  is backup owner in case the responsible owner is unavailable /備用負責人-在負責人無法履職時作為備用負責人。",
+              "minLength": 8,
+              "maxLength": 8,
+              "pattern": "^[0-9]+$"
+            },
+            "otherLocationComments": {
+              "type": "string",
+              "title": "Location ",
+              "description": "Note :  \"Location \" is the place in a \nlab (Bench or High/low density rack) where devices connect to your SED / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 SED 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "responsibleOwner",
+            "secondaryOwner",
+            "otherLocationComments"
+          ]
+        },
+        "usageSubscription": {
+          "type": "object",
+          "properties": {
+            "expectedHoursOfUse": {
+              "type": "string",
+              "title": "Select the Expected SED Hours of Use",
+              "description": "請選擇 預計 SED 使用時長",
+              "minLength": 1,
+              "enum": [
+                "Continuous Use - 24 hrs x 7 days/week",
+                "Continuous Use - 8 hrs x 5 days /week",
+                "AdHoc-Weekly",
+                "AdHoc-Monthly"
+              ]
+            },
+            "subscriptionTerm": {
+              "type": "string",
+              "title": "Subscription Term (Renewal Option)",
+              "description": "請選擇訂閱期限",
+              "minLength": 1,
+              "enum": [
+                "12-Months",
+                "6-Months",
+                "3-Months"
+              ]
+            },
+            "projectName": {
+              "type": "string",
+              "title": "Project Name",
+              "description": "填寫項目名稱 - 日後參考的描述性文字",
+              "minLength": 1
+            },
+            "generalUseCase": {
+              "type": "string",
+              "title": "General Use Case",
+              "description": "Select the general use case that best describes the primary purpose or environment of the device or host / 請選擇最能描述設備或主機的主要用途或使用環境的一般使用情境",
+              "minLength": 1,
+              "enum": [
+                "Facilities (IOT, Lobbies, Fitness, Vending)",
+                "R&D, IT, or Sales (Intel owned hosts)​",
+                "Vendor/Supplier (3rd party owned hosts)​",
+                "Other"
+              ]
+            },
+            "Text_Field5": {
+              "type": "string",
+              "title": "Please Describe Use Case",
+              "description": "請描述設備使用情境",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "expectedHoursOfUse",
+            "subscriptionTerm",
+            "projectName",
+            "generalUseCase"
+          ]
+        },
+        "networkFeatureSet": {
+          "type": "object",
+          "properties": {
+            "featureSet": {
+              "type": "string",
+              "title": "Which Feature-Set Best Describes Your Needs?",
+              "minLength": 1,
+              "enum": [
+                "Type1",
+                "Type2",
+                "Type3",
+                "Type4"
+              ],
+              "x-enumOptions": [
+                {
+                  "value": "Type1",
+                  "label": "Type 1",
+                  "subtitle": "Single-Host, INBOUND & Outbound Traffic, Wired Network Medium"
+                },
+                {
+                  "value": "Type2",
+                  "label": "Type 2",
+                  "subtitle": "Multi-Host, INBOUND & Outbound Traffic, Wired Network Medium"
+                },
+                {
+                  "value": "Type3",
+                  "label": "Type 3",
+                  "subtitle": "Single-Host, Outbound ONLY Traffic, Wired Network Medium"
+                },
+                {
+                  "value": "Type4",
+                  "label": "Type 4",
+                  "subtitle": "Multi-Host, Outbound ONLY Traffic, Wired Network Medium"
+                }
+              ]
+            },
+            "businessJustificationInbound": {
+              "type": "string",
+              "title": "Business Justification for Inbound Traffic Enabling",
+              "description": "啟用 SED 的業務理由",
+              "minLength": 1
+            },
+            "Repeatable_List": {
+              "type": "array",
+              "title": "SED FW Request",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "Text_Field": {
+                    "type": "string",
+                    "title": "Source IP Address",
+                    "description": "Note Source IP Address is the inbound IP address of the customer connecting to a Non-Intel-built host in the Intel Lab through the SED port Source IP Address: The inbound IP address of the customer connecting to a Non-Intel-built host in the Intel Lab through the SED port. / 來源 IP 位址：客戶透過 SED 連接埠連接至英特爾實驗室中非英特爾自建主機的入站 IP 位址。",
+                    "minLength": 1,
+                    "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$"
+                  },
+                  "Text_Field2": {
+                    "type": "string",
+                    "title": "Destination Terminating  Network OUTLET (aka “T.O.”)",
+                    "description": "Note : This is the ethernet outlet in a lab where devices connect to your SED. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，設備透過此插座連接至您的 SED。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+                    "minLength": 1
+                  },
+                  "Text_Field3": {
+                    "type": "string",
+                    "title": "Protocol-Port",
+                    "description": "Note : Please specify the required ports and protocols needed for your SED connection. Enter the protocol type followed by the port number. / 請指定您的 SED 連線所需的連接埠和通訊協定。請輸入通訊協定類型，後接連接埠號碼 .  For example:\nTCP-22 (Secure Shell - SSH) /\nTCP-443 (HTTPS - Secure Web Traffic) /\nTCP-80 (HTTP - Web Traffic)",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "Text_Field",
+                  "Text_Field2",
+                  "Text_Field3"
+                ]
+              }
+            },
+            "macAddressOfHost": {
+              "type": "string",
+              "title": "MAC Address of Host",
+              "description": "Note : This is the machine’s address made up of 6 pairs of numbers or letters. For example: 00:B0:D0:63:C2:26. This is required for all Single Host SED Connections (Type 1&3) to ensure it can’t be hijacked by anyone else. / 所有單一主機 SED 連線（type 1 和 3） 都需要提供Host  MAC 位址。\n它作為一種安全措施，確保只有您的特定設備才能連接到 SED，防止未經授權的使用者劫持連線。",
+              "minLength": 1,
+              "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+            },
+            "maxNumberOfHosts": {
+              "type": "number",
+              "title": "Maximum Number of Hosts You Plan to Connect on this SED",
+              "description": "您計劃在此 SED 上連接的最大主機數量"
+            },
+            "requestedToInDesiredLocation": {
+              "type": "string",
+              "title": "Requested Terminating Network Outlet (TO) # in Desired Location",
+              "description": "Note : This is the ethernet outlet in a lab where devices connect to your SED. The number on this outlet is used to locate it the network. / 請提供位於實驗室區域 的乙太網路插座編號，內部設備 (Host) 透過此插座連接至 SED 。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+              "minLength": 1
+            },
+            "intendedDestinationsOnInternet": {
+              "type": "string",
+              "title": "Outbound : Intended Destinations on Internet",
+              "description": "Note : For Outbound, please describe. List specific IP or URL Addresses, if possible / 為了幫助我們更好地了解並設定網路規則，請能提供詳細 具體 外部 IP 位址 - 您的設備將與外部通訊的目標 IP 位址。",
+              "minLength": 1
+            },
+            "destinationType": {
+              "type": "string",
+              "title": "Are you planning to deploy any of your own self-supported network infrastructure ?",
+              "description": "您是否計劃部署任何自行管理的網路基礎設施？",
+              "minLength": 1,
+              "enum": [
+                "VPN-Gateway",
+                "Wireless-Access-Point",
+                "Other",
+                "None"
+              ]
+            },
+            "Text_Field4": {
+              "type": "string",
+              "title": "Please Specify",
+              "description": "Note : If you are managing your own servers or network devices, please specify / 如果您正在管理自己的伺服器或網路設備，請詳細說明。",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "featureSet",
+            "requestedToInDesiredLocation",
+            "intendedDestinationsOnInternet",
+            "destinationType"
+          ]
+        },
+        "securityDataClassification": {
+          "type": "object",
+          "properties": {
+            "willHostIntelApplications": {
+              "type": "string",
+              "title": "Will any devices host any Intel Application(s)?",
+              "description": "是否有任何設備將託管英特爾應用程式？",
+              "minLength": 1,
+              "enum": [
+                "Yes",
+                "No"
+              ]
+            },
+            "iapmNumber": {
+              "type": "string",
+              "title": "IAPM Number",
+              "description": "Note : If any devices will host Intel Application(s), please specify the IAPM number. / 如果有任何設備將託管英特爾應用程式，請指定 IAPM 編號",
+              "minLength": 1
+            },
+            "highestDataClassification": {
+              "type": "string",
+              "title": "What is the highest Intel Data Classification?",
+              "description": "最高的英特爾資料分類等級為何？",
+              "minLength": 1,
+              "enum": [
+                "Public",
+                "Intel-Confidential",
+                "Intel-Top-Secret"
+              ]
+            },
+            "encryptionPlans": {
+              "type": "string",
+              "title": "What are your plans for encryption in transit and at rest?",
+              "description": "您對於傳輸中及靜態資料的加密計劃為何？"
+            },
+            "thirdPartyContractSpecifies": {
+              "type": "string",
+              "title": "Does an Intel contract with a 3rd party specify configuration, use, methods, or management of data within this SED or its connected devices?",
+              "description": "英特爾與第三方的合約是否規定了此 SED 或其連接設備中資料的配置、使用、方法或管理方式？",
+              "minLength": 1,
+              "enum": [
+                "Yes",
+                "No",
+                "Unsure"
+              ]
+            },
+            "thirdPartyContractDetails": {
+              "type": "string",
+              "title": "Please Provide More Details",
+              "description": "請提供更多詳細資訊"
+            },
+            "customerVendorDataTransmitted": {
+              "type": "string",
+              "title": "Will Customer or Vendor data be transmitted, stored, or processed via this SED?",
+              "description": "客戶或供應商的資料是否將透過此 SED 進行傳輸、儲存或處理？",
+              "minLength": 1,
+              "enum": [
+                "Yes",
+                "No"
+              ]
+            },
+            "preventUnauthorizedPeopleAccess": {
+              "type": "string",
+              "title": "What is your plan to prevent unauthorized PEOPLE access to this network or its connected devices?",
+              "description": "您的計劃是什麼以防止未經授權的人員存取此網路或其連接設備？",
+              "minLength": 1
+            },
+            "manageAuthenticationAuthorization": {
+              "type": "string",
+              "title": "How will you manage authentication and authorization?",
+              "description": "您將如何管理身份驗證和授權？",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "willHostIntelApplications",
+            "highestDataClassification",
+            "thirdPartyContractSpecifies",
+            "customerVendorDataTransmitted",
+            "preventUnauthorizedPeopleAccess",
+            "manageAuthenticationAuthorization"
+          ]
+        },
+        "ownerAcknowledgement": {
+          "type": "object",
+          "properties": {
+            "ownerReadResponsibilities": {
+              "type": "string",
+              "title": "The responsible owner has read the SED Owner responsibilities and has the capability and commitment to uphold them",
+              "description": "負責人已閱讀 SED 擁有者責任說明，並具備履行這些責任的能力與承諾",
+              "minLength": 1,
+              "enum": [
+                "Yes",
+                "No",
+                "I-Need-Consultation"
+              ]
+            },
+            "describeConsultationNeeds": {
+              "type": "string",
+              "title": "Describe Your Consultation Needs",
+              "description": "請描述您的諮詢需求"
+            },
+            "confirmNoSimultaneousConnection": {
+              "type": "string",
+              "title": "I confirm no hosts will ever be simultaneously connected to this SED network and the Intel Global Business Network",
+              "description": "我確認不會有任何主機同時連接至此 SED 網路和英特爾全球業務網路。",
+              "minLength": 1,
+              "enum": [
+                "Confirm",
+                "My Use Case does not support"
+              ]
+            },
+            "describeReasonsWhy": {
+              "type": "string",
+              "title": "Describe Reasons Why",
+              "description": "請描述原因"
+            },
+            "thirdPartyReceivingData": {
+              "type": "string",
+              "title": "Will a 3rd party be receiving Intel data via this SED Network?",
+              "description": "第三方是否將透過此 SED 網路接收英特爾資料？",
+              "minLength": 1,
+              "enum": [
+                "Yes",
+                "No"
+              ]
+            },
+            "describeDataBeingTransmitted": {
+              "type": "string",
+              "title": "Describe the data being transmitted",
+              "description": "請描述傳輸的資料內容",
+              "minLength": 1
+            },
+            "ndaNumber": {
+              "type": "string",
+              "title": "Enter the NDA # covering this arrangement",
+              "description": "請輸入涵蓋此安排的保密協議（NDA）編號",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "ownerReadResponsibilities",
+            "confirmNoSimultaneousConnection",
+            "thirdPartyReceivingData"
+          ]
+        }
+      }
+    },
+    "Text_Area9": {
+      "type": "string",
+      "title": "Please provide any additional details for this request",
+      "description": "補充備註"
+    },
+    "retireSed": {
+      "type": "object",
+      "properties": {
+        "sedToRetire": {
+          "type": "string",
+          "title": "Unique SED ID  ( if known)",
+          "description": "Exmple : SED10546",
+          "minLength": 1
+        },
+        "searchByIpAddress": {
+          "type": "string",
+          "title": "LAN IP Assigned ",
+          "description": "External IP for Inbound Enabled",
+          "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$"
+        }
+      }
+    },
+    "Text_Field16": {
+      "type": "string",
+      "title": "Requested Terminal Outlet (TO#)",
+      "description": "Example : 23FIT360",
+      "minLength": 1
+    },
+    "Text_Area8": {
+      "type": "string",
+      "title": "Please provide any additional details for this request"
+    },
+    "updateSed": {
+      "type": "object",
+      "properties": {
+        "requestorInformation": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "title": "Elaborate your Request in the description field below",
+              "minLength": 1
+            },
+            "sedNumber": {
+              "type": "string",
+              "title": "Please provide SED#, if known"
+            },
+            "subnetRangeOrIp": {
+              "type": "string",
+              "title": "Subnet Range or IP Address(es)"
+            }
+          },
+          "required": [
+            "description"
+          ]
+        },
+        "requestedChanges": {
+          "type": "object",
+          "properties": {
+            "updatePrimaryOwnerName": {
+              "type": "string",
+              "title": "Update Primary Owner WWID",
+              "description": "Note : Responsible Owner  is the person accountable for this SED and its ongoing compliance / 負責此項 SED 及其持續合規性的人員",
+              "minLength": 8,
+              "maxLength": 8,
+              "pattern": "^[0-9]+$"
+            },
+            "updateSecondaryOwner": {
+              "type": "string",
+              "title": "Update Secondary Owner WWID",
+              "description": "Note : Secondary Owner  is backup owner in case the responsible owner is unavailable /備用負責人-在負責人無法履職時作為備用負責人。",
+              "minLength": 8,
+              "maxLength": 8,
+              "pattern": "^[0-9]+$"
+            },
+            "changeMacAddress": {
+              "type": "string",
+              "title": "Change MAC address assigned to this SED",
+              "description": "Note : this is the machine’s address made up of 6 pairs of numbers or letters. For example: 00:B0:D0:63:C2:26. This is required for all Single Host SED Connections (Type 1&3) to ensure it can’t be hijacked by anyone else. / 所有單一主機 SED 連線（type 1 和 3） 都需要提供Host  MAC 位址。\n它作為一種安全措施，確保只有您的特定設備才能連接到 SED，防止未經授權的使用者劫持連線。",
+              "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+            },
+            "changeToWithinSameLab": {
+              "type": "string",
+              "title": "Change TO within same lab",
+              "description": "Note : This is the ethernet outlet in a lab where devices connect to your SED. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，設備透過此插座連接至您的 SED。插座上的編號用於在網路中定位該插座。Example : 23FIT2345"
+            },
+            "effectiveDate": {
+              "type": "string",
+              "title": "",
+              "format": "date",
+              "description": "Is there a specific date you want this change effective?"
+            }
+          }
+        }
+      }
+    },
+    "Text_Area7": {
+      "type": "string",
+      "title": "Please provide any additional details for this request"
+    },
+    "firewallRequestType": {
+      "type": "string",
+      "title": "Firewall Request Type",
+      "description": "Choose a firewall request or report an issue.",
+      "enum": [
+        "Firewall-Request",
+        "Report-Firewall-Issue"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Firewall-Request",
+          "label": "Firewall request",
+          "subtitle": "Submit a Firewall Request"
+        },
+        {
+          "value": "Report-Firewall-Issue",
+          "label": "Report firewall issue",
+          "subtitle": "Report an issue with Firewall that is broken but was working before"
+        }
+      ]
+    },
+    "Repeatable_List2": {
+      "type": "array",
+      "title": "Port declaration and firewall specification",
+      "description": "Note : Following information is mandatory and must be provided:\nPort Declaration – The specific port(s) to be opened or modified must be clearly stated (e.g., TCP-222, UDP-80)\nFirewall Specification – The request must include:\nSource – The origin IP address or network range\nDestination – The target IP address or network range\nPort & Protocol – The port number along with its protocol type (e.g., TCP-222, UDP-443)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "Text_Field8": {
+            "type": "string",
+            "title": "SOURCE FQDN or Group",
+            "description": "For example : TW00123L23n0001.itwn.intel.com",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9-]+\\.[A-Za-z0-9-]+\\.[A-Za-z0-9-]+\\.[A-Za-z0-9-]+$"
+          },
+          "Text_Field9": {
+            "type": "string",
+            "title": "Source IP Address",
+            "minLength": 1,
+            "pattern": "^(\\d{1,3}\\.){3}\\d{1,3}(\\/\\d{1,2})?$"
+          },
+          "Text_Field10": {
+            "type": "string",
+            "title": "DESTINATION FQDN or Group ",
+            "description": "For example : TW00123L23n0001.itwn.intel.com",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9-]+\\.[A-Za-z0-9-]+\\.[A-Za-z0-9-]+\\.[A-Za-z0-9-]+$"
+          },
+          "Text_Field11": {
+            "type": "string",
+            "title": "Destination IP Address",
+            "minLength": 1,
+            "pattern": "^(\\d{1,3}\\.){3}\\d{1,3}(\\/\\d{1,2})?$"
+          },
+          "Text_Area": {
+            "type": "string",
+            "title": "Protocol-Port",
+            "description": "Example :  TCP-4233 , TCP- 1500 , UDP-300",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "Text_Field9",
+          "Text_Field11",
+          "Text_Area"
+        ]
+      }
+    },
+    "firewallRequest": {
+      "type": "object",
+      "properties": {
+        "riskType": {
+          "type": "string",
+          "title": "Risk Type",
+          "description": "Note : Types of lab networks                                                                     \n            請問您所申請防火牆設定的 LAN 連接埠，是何種接埠類型",
+          "minLength": 1,
+          "enum": [
+            "STD",
+            "RST",
+            "HRZ"
+          ]
+        },
+        "labSpaceId": {
+          "type": "string",
+          "title": "Lab/Space ID",
+          "description": "For Example: 23F LAB 2302 & 2303",
+          "minLength": 1
+        },
+        "labDescription": {
+          "type": "string",
+          "title": "Detailed Description (Tell us what you are trying to achieve with this request)",
+          "description": "請說明您希望透過此申請達成的目的與需求",
+          "minLength": 1
+        },
+        "labBusinessJustification": {
+          "type": "string",
+          "title": "Business Justification (Please provide business reason for this request)",
+          "description": "請提供此申請的業務需求原因與說明",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "riskType",
+        "labSpaceId",
+        "labDescription",
+        "labBusinessJustification"
+      ]
+    },
+    "firewallIssue": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "title": "Lab Location",
+          "description": "For Example: 23F LAB 2302 & 2303",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "location"
+      ]
+    },
+    "Text_Field13": {
+      "type": "string",
+      "title": "Issue Description",
+      "description": "Elaborate your issue in the description field below",
+      "minLength": 1
+    },
+    "portActive": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "title": "TO (Terminal Outlet)  Location",
+          "description": "Note : This is the place in a lab (Bench or High/low density rack) where devices connect to your port / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 port 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+          "minLength": 1
+        },
+        "toCableLabel": {
+          "type": "string",
+          "title": "Requested Terminating Network Outlet (TO) # in Desired Location",
+          "description": "Note : This is the ethernet outlet in a lab where devices connect to your port. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，設備透過此插座連接至您的 port。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+          "minLength": 1
+        },
+        "knowSubnet": {
+          "type": "string",
+          "title": "Do you know the subnet you like to be in?",
+          "minLength": 1,
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        },
+        "desiredSubnet": {
+          "type": "string",
+          "title": "What subnet would you like this TO to be in?",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "location",
+        "toCableLabel",
+        "knowSubnet"
+      ]
+    },
+    "Text_Area6": {
+      "type": "string",
+      "title": "Please provide any additional details for this request"
+    },
+    "switchInstallation": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "title": "Switch Location",
+          "description": "Note : This is the place in a lab (Bench or High/low density rack) where devices connect to your switch  / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 Switch 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "title": "Elaborate your Request in the description field below",
+          "minLength": 1
+        },
+        "productId": {
+          "type": "string",
+          "title": "Switch Serial Number",
+          "minLength": 1
+        },
+        "additionalDetails": {
+          "type": "string",
+          "title": "Requested Terminal Outlet (TO#)",
+          "description": "Note : This is the ethernet outlet in a lab where the switch connect to IT port. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，Switch 透過此插座連接至您 IT port。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "location",
+        "description",
+        "productId",
+        "additionalDetails"
+      ]
+    },
+    "Text_Field18": {
+      "type": "string",
+      "title": "Business Justification (Please provide business reason for this request)",
+      "minLength": 1
+    },
+    "reconnectSystem": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "title": "TO (Terminal Outlet)  Location",
+          "description": "Note : This is the place in a lab (Bench or High/low density rack) where devices connect to your port / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 port 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "title": "Elaborate your Request in the description field below"
+        },
+        "systemHostName": {
+          "type": "string",
+          "title": "Please provide System Host Name",
+          "description": "Example : tw00123l23H1020"
+        },
+        "macAddress": {
+          "type": "string",
+          "title": "Please provide MAC address",
+          "description": "Example : 11:22:33:44:55:66",
+          "minLength": 1,
+          "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+        },
+        "ipAddress": {
+          "type": "string",
+          "title": "Please provide IP Address",
+          "description": "Example : 10.225.45.130",
+          "pattern": "^(\\d{1,3}\\.){3}\\d{1,3}(\\/\\d{1,2})?$"
+        },
+        "securityComplianceAddressed": {
+          "type": "string",
+          "title": "Have you addressed the Security non-compliance for this system",
+          "description": "Reconnect systems following security enforcement disconnect",
+          "minLength": 1,
+          "enum": [
+            "Yes",
+            "No"
+          ]
+        }
+      },
+      "required": [
+        "location",
+        "macAddress",
+        "securityComplianceAddressed"
+      ]
+    },
+    "Text_Area5": {
+      "type": "string",
+      "title": "Please provide any additional details for this request (Switch Name, Switch Port if available)"
+    },
+    "subnetInformation": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string",
+          "title": "TO (Terminal Outlet)  Location",
+          "description": "Note : This is the place in a lab (Bench or High/low density rack) where devices connect to your port / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 port 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+          "minLength": 1
+        },
+        "subnetIpMask": {
+          "type": "string",
+          "title": "Requested Terminal Outlet (TO#)",
+          "description": "Note : This is the ethernet outlet in a lab where devices connect to your port. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，設備透過此插座連接至您的 port。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "location",
+        "subnetIpMask"
+      ]
+    },
+    "Text_Field25": {
+      "type": "string",
+      "title": "Please provide MAC address",
+      "description": "Example : 11:22:33:44:55:66",
+      "minLength": 1,
+      "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+    },
+    "Text_Area4": {
+      "type": "string",
+      "title": "Please provide any additional details for this request."
+    },
+    "Text_Field21": {
+      "type": "string",
+      "title": "Terminal Outlet Location",
+      "description": "Note : This is the place in a lab (Bench or High/low density rack) where devices connect to your port / 這是實驗室中（實驗台或高/低密度機架上）設備連接至您的 port 的位置 。Example,  23F Bench 100 or ( HD22 / LD001 )",
+      "minLength": 1
+    },
+    "Text_Field20": {
+      "type": "string",
+      "title": "Requested Terminal Outlet Number",
+      "description": "Note : This is the ethernet outlet in a lab where devices connect to your port. The number on this outlet is used to locate it the network. / 這是位於實驗室區域的乙太網路插座，設備透過此插座連接至您的 port。插座上的編號用於在網路中定位該插座。Example : 23FIT2345",
+      "minLength": 1
+    },
+    "dhcpMacAddress": {
+      "type": "string",
+      "title": "Please provide MAC address",
+      "description": "Note : this is the machine’s address made up of 6 pairs of numbers or letters. For example: 00:B0:D0:63:C2:26. This is required for DHCP Reservation. / Host  MAC 位址",
+      "minLength": 1,
+      "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+    },
+    "Text_Field17": {
+      "type": "string",
+      "title": "Please provide IP Address",
+      "description": "Example : 10.225.75.160",
+      "pattern": "^(\\d{1,3}\\.){3}\\d{1,3}(\\/\\d{1,2})?$"
+    },
+    "dhcpHostName": {
+      "type": "string",
+      "title": "Host name",
+      "description": "Example : tw00123l23h1010"
+    },
+    "Text_Area3": {
+      "type": "string",
+      "title": "Please provide any additional details for this request."
+    },
+    "Text_Field22": {
+      "type": "string",
+      "title": "FQDN",
+      "description": "Note : A Fully Qualified Domain Name (FQDN) is the complete and specific domain name of a device or host on a network. It provides the exact location of the device within the DNS (Domain Name System) hierarchy.  完整網域名稱（FQDN） 是網路上設備或主機的完整且具體的網域名稱。它提供了設備在 DNS（網域名稱系統）層級中的確切位置。Example : Host -(TW00123L23H0020.gar.corp.intel.com).\nSUT  (TW00123L23S0020.itwn.intel.com)",
+      "minLength": 1
+    },
+    "Text_Field23": {
+      "type": "string",
+      "title": "Please provide IP Address",
+      "description": "Example : 10.225.75.150",
+      "minLength": 1,
+      "pattern": "^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$"
+    },
+    "Text_Area2": {
+      "type": "string",
+      "title": "Please provide any additional details for this request."
+    }
+  },
+  "definitions": {
+    "ReportIssue": {
+      "type": "object",
+      "title": "Report an Issue",
+      "additionalProperties": false,
+      "properties": {
+        "requestedFor": {
+          "type": "string",
+          "title": "Requested For",
+          "minLength": 1
+        },
+        "shortDescription": {
+          "type": "string",
+          "title": "Short Description",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "minLength": 1
+        },
+        "urgency": {
+          "type": "string",
+          "title": "Urgency",
+          "enum": [
+            "Low",
+            "Medium",
+            "High"
+          ],
+          "x-enumOptions": [
+            {
+              "value": "Low",
+              "label": "Low - Could be addressed in a medium to long time frame"
+            },
+            {
+              "value": "Medium",
+              "label": "Medium - Can be addressed soon, but other business activity can carry forward"
+            },
+            {
+              "value": "High",
+              "label": "High - Must be addressed now, the business need requires immediate action"
+            }
+          ]
+        },
+        "servicePortfolio": {
+          "type": "string",
+          "title": "Service Portfolio"
+        },
+        "service": {
+          "type": "string",
+          "title": "Service"
+        },
+        "serviceOffering": {
+          "type": "string",
+          "title": "Service offering"
+        },
+        "configurationItem": {
+          "type": "string",
+          "title": "Configuration item"
+        },
+        "assignmentGroup": {
+          "type": "string",
+          "title": "Assignment Group"
+        },
+        "location": {
+          "type": "string",
+          "title": "Location"
+        },
+        "topicName": {
+          "type": "string",
+          "title": "Topic Name"
+        },
+        "topicAction": {
+          "type": "string",
+          "title": "Topic Action"
+        }
+      },
+      "required": [
+        "requestedFor",
+        "shortDescription",
+        "description",
+        "urgency"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-SED"
+          },
+          "requestType": {
+            "const": "Create-New-SED"
+          }
+        },
+        "required": [
+          "networkService",
+          "requestType"
+        ]
+      },
+      "then": {
+        "required": [
+          "newSed"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-SED"
+          },
+          "requestType": {
+            "const": "Retire-SED"
+          }
+        },
+        "required": [
+          "networkService",
+          "requestType"
+        ]
+      },
+      "then": {
+        "required": [
+          "retireSed",
+          "Text_Field16"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-SED"
+          },
+          "requestType": {
+            "const": "Update-SED"
+          }
+        },
+        "required": [
+          "networkService",
+          "requestType"
+        ]
+      },
+      "then": {
+        "required": [
+          "updateSed"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-SED"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "requestType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Firewall"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "firewallRequestType"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Firewall"
+          },
+          "firewallRequestType": {
+            "const": "Firewall-Request"
+          }
+        },
+        "required": [
+          "networkService",
+          "firewallRequestType"
+        ]
+      },
+      "then": {
+        "required": [
+          "firewallRequest",
+          "Repeatable_List2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Firewall"
+          },
+          "firewallRequestType": {
+            "const": "Report-Firewall-Issue"
+          }
+        },
+        "required": [
+          "networkService",
+          "firewallRequestType"
+        ]
+      },
+      "then": {
+        "required": [
+          "firewallIssue",
+          "Text_Field13"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Port-Active"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "portActive"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Access-Switch-Installation"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "switchInstallation",
+          "Text_Field18"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request-Reconnect-System"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "reconnectSystem"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Reconfigure the network port"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "subnetInformation",
+          "Text_Field25"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request DHCP Reservation"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Field21",
+          "Text_Field20",
+          "dhcpMacAddress"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Request DNS"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Field22",
+          "Text_Field23"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "networkService": {
+            "const": "Report-LAB-Network-Issue"
+          }
+        },
+        "required": [
+          "networkService"
+        ]
+      },
+      "then": {
+        "required": [
+          "labNetworkIssue"
+        ]
+      }
+    }
+  ],
+  "x-dataSync": [
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request-SED"
+      },
+      "actions": [
+        {
+          "target": "requestType",
+          "unset": true
+        },
+        {
+          "target": "newSed",
+          "unset": true
+        },
+        {
+          "target": "retireSed",
+          "unset": true
+        },
+        {
+          "target": "updateSed",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request-Firewall"
+      },
+      "actions": [
+        {
+          "target": "firewallRequestType",
+          "unset": true
+        },
+        {
+          "target": "firewallRequest",
+          "unset": true
+        },
+        {
+          "target": "firewallIssue",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request-Port-Active"
+      },
+      "actions": [
+        {
+          "target": "portActive",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request-Access-Switch-Installation"
+      },
+      "actions": [
+        {
+          "target": "switchInstallation",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request-Reconnect-System"
+      },
+      "actions": [
+        {
+          "target": "reconnectSystem",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Reconfigure the network port"
+      },
+      "actions": [
+        {
+          "target": "subnetInformation",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Report-LAB-Network-Issue"
+      },
+      "actions": [
+        {
+          "target": "labNetworkIssue",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "networkService",
+        "notEquals": "Request DHCP Reservation"
+      },
+      "actions": [
+        {
+          "target": "dhcpMacAddress",
+          "unset": true
+        },
+        {
+          "target": "dhcpHostName",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "firewallRequestType",
+        "equals": "Firewall-Request"
+      },
+      "actions": [
+        {
+          "target": "firewallIssue",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "firewallRequestType",
+        "equals": "Report-Firewall-Issue"
+      },
+      "actions": [
+        {
+          "target": "firewallRequest",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "requestType",
+        "equals": "Create-New-SED"
+      },
+      "actions": [
+        {
+          "target": "retireSed",
+          "unset": true
+        },
+        {
+          "target": "updateSed",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "requestType",
+        "equals": "Retire-SED"
+      },
+      "actions": [
+        {
+          "target": "newSed",
+          "unset": true
+        },
+        {
+          "target": "updateSed",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "requestType",
+        "equals": "Update-SED"
+      },
+      "actions": [
+        {
+          "target": "newSed",
+          "unset": true
+        },
+        {
+          "target": "retireSed",
+          "unset": true
+        }
+      ]
+    }
+  ],
+  "x-validationSeed": {
+    "objectProperties": {
+      "newSed": {
+        "seedWhen": {
+          "properties": {
+            "requestType": {
+              "const": "Create-New-SED"
+            }
+          }
+        }
+      },
+      "retireSed": {
+        "seedWhen": {
+          "properties": {
+            "requestType": {
+              "const": "Retire-SED"
+            }
+          }
+        }
+      },
+      "updateSed": {
+        "seedWhen": {
+          "properties": {
+            "requestType": {
+              "const": "Update-SED"
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "Text_Field6",
+    "Text_Field7",
+    "networkService"
+  ]
+}

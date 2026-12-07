@@ -1,0 +1,136 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "For_Ramp_Up",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "The location of your system. EX: 23F B67 Left",
+            "multiline": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area4",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Where're the system or necessary key parts?",
+            "multiline": true
+          }
+        },
+        {
+          "type": "Group",
+          "label": "Operating System info",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/Cards_Select2",
+              "options": {
+                "showUnfocusedDescription": true,
+                "variant": "cards"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field3",
+              "options": {
+                "showUnfocusedDescription": true
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Cards_Select2": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "Cards_Select2"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/Text_Field4",
+              "options": {
+                "showUnfocusedDescription": true,
+                "placeholder": "Optional - The default username would be: root / intel"
+              },
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Cards_Select2": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "Cards_Select2"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": "VerticalLayout",
+              "rule": {
+                "effect": "SHOW",
+                "condition": {
+                  "scope": "#",
+                  "schema": {
+                    "properties": {
+                      "Cards_Select2": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "Cards_Select2"
+                    ]
+                  }
+                }
+              },
+              "elements": [
+                {
+                  "type": "Label",
+                  "text": "We will use default password, which we will provide once the OS installation is finished."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "For_additional",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Checkbox3"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Checkbox2"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Additional_Notes4",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "System Information",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/systemIdentifier",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/customerContact",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/baselineStatus",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/knownIssues",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "baselineStatus": {
+                    "const": "Not-Bootable"
+                  }
+                },
+                "required": [
+                  "baselineStatus"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "Locations and Schedule",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/currentLocation",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/destinationLocation",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "Relocation Scope",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/moveScope",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "Validation and Authorization",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/authorizeRelocation"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/provideNonRoutineSupport"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Additional_Notes",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ]
+    }
+  ]
+}

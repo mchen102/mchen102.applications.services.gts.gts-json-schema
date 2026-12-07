@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "Text_Area": {
+      "type": "string",
+      "title": "System Location",
+      "minLength": 1
+    },
+    "Text_Area2": {
+      "type": "string",
+      "title": "System Board S/N",
+      "minLength": 1
+    },
+    "Cards_Select": {
+      "type": "string",
+      "title": " Is the system still healthy?",
+      "minLength": 1,
+      "enum": [
+        "Healthy",
+        "Damaged",
+        "Unknow"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Healthy",
+          "label": "Healthy"
+        },
+        {
+          "value": "Damaged",
+          "label": "Damaged"
+        },
+        {
+          "value": "Unknow",
+          "label": "Unknow"
+        }
+      ]
+    },
+    "Additional_Notes2": {
+      "type": "string",
+      "title": "Additional Description",
+      "format": "html",
+      "description": "Any further comment for the ramp down system, example: Move the asset owner to someone...etc"
+    }
+  },
+  "required": [
+    "Text_Area",
+    "Text_Area2",
+    "Cards_Select"
+  ]
+}

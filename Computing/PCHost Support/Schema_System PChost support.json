@@ -1,0 +1,238 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "PC Host Support",
+  "additionalProperties": false,
+  "properties": {
+    "supportType": {
+      "type": "string",
+      "title": "Support Type",
+      "description": "Select the support type for this PC host request.",
+      "minLength": 1,
+      "enum": [
+        "Host OS installation",
+        "CooperStown (CPT)"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Host OS installation",
+          "label": "Host OS installation (IT image)",
+          "subtitle": "IT Image install for Host"
+        },
+        {
+          "value": "CooperStown (CPT)",
+          "label": "CooperStown (CPT)",
+          "subtitle": "Cooperstown host borrowing for customer-site debug"
+        }
+      ]
+    },
+    "wde": {
+      "type": "object",
+      "properties": {
+        "Text_Field4": {
+          "type": "string",
+          "title": "Owner of this NUC (WWID)",
+          "minLength": 8,
+          "maxLength": 8,
+          "pattern": "^[0-9]{8}$"
+        },
+        "Text_Field": {
+          "type": "string",
+          "title": "Where is the NUC located for pickup?",
+          "minLength": 1
+        },
+        "Text_Field2": {
+          "type": "string",
+          "title": "The main location that you would like to place the NUC",
+          "minLength": 1
+        },
+        "Text_Field3": {
+          "type": "string",
+          "title": "NUC's S/N",
+          "minLength": 1
+        },
+        "Additional_Notes": {
+          "type": "string",
+          "title": "Additional Notes",
+          "format": "html"
+        }
+      },
+      "required": [
+        "Text_Field4",
+        "Text_Field",
+        "Text_Field2",
+        "Text_Field3"
+      ]
+    },
+    "cpt": {
+      "type": "object",
+      "properties": {
+        "Text_Field": {
+          "type": "string",
+          "title": "HSD-ES URL of the issue that needs to request the CPT",
+          "minLength": 1
+        },
+        "Text_Field2": {
+          "type": "string",
+          "title": "Customer Contact window's Name",
+          "minLength": 1
+        },
+        "Text_Field4": {
+          "type": "string",
+          "title": "Customer Contact window's Phone number",
+          "minLength": 1
+        },
+        "Text_Field5": {
+          "type": "string",
+          "title": "Customer Contact window's address",
+          "minLength": 1
+        },
+        "Text_Field3": {
+          "type": "string",
+          "title": "Customer Contact window's Email",
+          "minLength": 1
+        },
+        "Text_Field6": {
+          "type": "string",
+          "title": "CPT borrower (WWID)",
+          "minLength": 8,
+          "maxLength": 8,
+          "pattern": "^[0-9]{8}$"
+        },
+        "Text_Field8": {
+          "type": "string",
+          "title": "List  all the intel users who will access this CPT host (WWID)",
+          "minLength": 1
+        },
+        "Date": {
+          "type": "string",
+          "title": "Return date",
+          "format": "date",
+          "minLength": 1
+        },
+        "Text_Field7": {
+          "type": "string",
+          "title": "MRUNDA"
+        },
+        "Checkbox": {
+          "type": "boolean",
+          "title": "Ensure that Cooperstown NUC is placed in a lab room with key card access, restricted to a few workers. Positioned the NUC in a discreet area that is easily visible."
+        },
+        "Checkbox2": {
+          "type": "boolean",
+          "title": "Verified that no devices, except the Intel-permitted probe, where connected to the system (NO keyboard, video or any other peripherals)."
+        },
+        "Checkbox3": {
+          "type": "boolean",
+          "title": "Cooperstown MUST be returned to Intel after every debug session. No system should be left on Client side after debug."
+        }
+      },
+      "required": [
+        "Text_Field",
+        "Text_Field2",
+        "Text_Field4",
+        "Text_Field5",
+        "Text_Field3",
+        "Text_Field6",
+        "Text_Field8",
+        "Date",
+        "Checkbox",
+        "Checkbox2",
+        "Checkbox3"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "supportType": {
+            "const": "WDE"
+          }
+        },
+        "required": [
+          "supportType"
+        ]
+      },
+      "then": {
+        "required": [
+          "wde"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "supportType": {
+            "const": "CPT"
+          }
+        },
+        "required": [
+          "supportType"
+        ]
+      },
+      "then": {
+        "required": [
+          "cpt"
+        ]
+      }
+    }
+  ],
+  "x-validationSeed": {
+    "objectProperties": {
+      "wde": {
+        "seedWhen": {
+          "properties": {
+            "supportType": {
+              "const": "WDE"
+            }
+          },
+          "required": [
+            "supportType"
+          ]
+        }
+      },
+      "cpt": {
+        "seedWhen": {
+          "properties": {
+            "supportType": {
+              "const": "CPT"
+            }
+          },
+          "required": [
+            "supportType"
+          ]
+        }
+      }
+    }
+  },
+  "x-dataSync": [
+    {
+      "condition": {
+        "path": "supportType",
+        "equals": "WDE"
+      },
+      "actions": [
+        {
+          "target": "cpt",
+          "unset": true
+        }
+      ]
+    },
+    {
+      "condition": {
+        "path": "supportType",
+        "equals": "CPT"
+      },
+      "actions": [
+        {
+          "target": "wde",
+          "unset": true
+        }
+      ]
+    }
+  ],
+  "required": [
+    "supportType"
+  ]
+}

@@ -1,0 +1,1939 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "Network Service",
+      "elements": [
+        {
+          "type": "Group",
+          "label": "Request Ownership",
+          "elements": [
+            {
+              "type": "HorizontalLayout",
+              "label": "Columns",
+              "elements": [
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Text_Field6",
+                  "options": {
+                    "showUnfocusedDescription": true
+                  }
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Text_Field7",
+                  "options": {
+                    "showUnfocusedDescription": true
+                  }
+                }
+              ],
+              "options": {
+                "gridSpans": [
+                  6,
+                  6
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/networkService",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "SED Request Type",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/requestType",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request-SED"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Ownership & Location",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownershipLocation/properties/responsibleOwner",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownershipLocation/properties/secondaryOwner",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownershipLocation/properties/otherLocationComments",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Create-New-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Usage & Subscription",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/usageSubscription/properties/expectedHoursOfUse",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/usageSubscription/properties/subscriptionTerm",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/usageSubscription/properties/projectName",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/usageSubscription/properties/generalUseCase",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/usageSubscription/properties/Text_Field5",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "usageSubscription": {
+                        "properties": {
+                          "generalUseCase": {
+                            "const": "Other"
+                          }
+                        },
+                        "required": [
+                          "generalUseCase"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "usageSubscription"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Create-New-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Network Feature Set",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Key terms you need to know before requesting a SED: Provisioning a new SED has many considerations. Please review the Guide To Requesting the Right SED for Your Needs before completing this request.",
+          "options": {
+            "variant": "callout",
+            "colorScheme": "indigo",
+            "link": {
+              "text": "User-Guide",
+              "href": "https://intel.sharepoint.com/sites/externalconnections/SiteAssets/SitePages/SED-Connections/User-Guide.pdf"
+            },
+            "heading": "在申請 SED 之前，您需要了解的重要術語： 佈建新的 SED 需要考量許多因素。在完成此申請之前，請先閱讀《根據您的需求申請合適 SED 的指南》。"
+          }
+        },
+        {
+          "type": "Label",
+          "text": ""
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/featureSet",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/businessJustificationInbound",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type1"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type2"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Group",
+          "label": "Inbound Traffic be Restricted to Allow Listed IPs",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/newSed/properties/networkFeatureSet/properties/Repeatable_List",
+              "options": {
+                "variant": "dialog",
+                "detail": {
+                  "type": "VerticalLayout",
+                  "elements": [
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/Text_Field",
+                      "options": {
+                        "showUnfocusedDescription": true
+                      }
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/Text_Field2",
+                      "options": {
+                        "showUnfocusedDescription": true
+                      }
+                    },
+                    {
+                      "type": "Control",
+                      "scope": "#/properties/Text_Field3",
+                      "options": {
+                        "showUnfocusedDescription": true
+                      }
+                    }
+                  ]
+                },
+                "labelRef": "#/properties/Text_Field",
+                "listColumns": [
+                  {
+                    "field": "Text_Field",
+                    "label": "Source IP Address"
+                  },
+                  {
+                    "field": "Text_Field2",
+                    "label": "Destination Terminating  Network OUTLET (aka “T.O.”)"
+                  },
+                  {
+                    "field": "Text_Field3",
+                    "label": "Protocol-Port"
+                  }
+                ]
+              }
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type1"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type2"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/macAddressOfHost",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type1"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type3"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/maxNumberOfHosts",
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "anyOf": [
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type2"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "newSed": {
+                        "properties": {
+                          "networkFeatureSet": {
+                            "properties": {
+                              "featureSet": {
+                                "const": "Type4"
+                              }
+                            },
+                            "required": [
+                              "featureSet"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "networkFeatureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "newSed"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/requestedToInDesiredLocation",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "23FIT2345"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "networkFeatureSet": {
+                        "properties": {
+                          "featureSet": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "featureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "networkFeatureSet"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/intendedDestinationsOnInternet",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "networkFeatureSet": {
+                        "properties": {
+                          "featureSet": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "featureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "networkFeatureSet"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/destinationType",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "networkFeatureSet": {
+                        "properties": {
+                          "featureSet": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "featureSet"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "networkFeatureSet"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/networkFeatureSet/properties/Text_Field4",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "networkFeatureSet": {
+                        "properties": {
+                          "destinationType": {
+                            "const": "Other"
+                          }
+                        },
+                        "required": [
+                          "destinationType"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "networkFeatureSet"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Create-New-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Security & Data Classification",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/willHostIntelApplications",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/iapmNumber",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "securityDataClassification": {
+                        "properties": {
+                          "willHostIntelApplications": {
+                            "const": "Yes"
+                          }
+                        },
+                        "required": [
+                          "willHostIntelApplications"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "securityDataClassification"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/highestDataClassification",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/encryptionPlans",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "securityDataClassification": {
+                        "properties": {
+                          "highestDataClassification": {
+                            "const": "Intel-Top-Secret"
+                          }
+                        },
+                        "required": [
+                          "highestDataClassification"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "securityDataClassification"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/thirdPartyContractSpecifies",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/thirdPartyContractDetails",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "securityDataClassification": {
+                        "properties": {
+                          "thirdPartyContractSpecifies": {
+                            "const": "Unsure"
+                          }
+                        },
+                        "required": [
+                          "thirdPartyContractSpecifies"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "securityDataClassification"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/customerVendorDataTransmitted",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/preventUnauthorizedPeopleAccess",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/securityDataClassification/properties/manageAuthenticationAuthorization",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Create-New-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Owner Acknowledgement",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "Keep your SED ownership information up to date. Retire SEDs if no longer business justified. Avoid using other people's SEDs - you don't know where it's been or who may have access on the other end. Request a new one for your business purposes / 請保持您的 SED 擁有者資訊為最新狀態。如果 SED 不再具有業務需求，請及時將其停用（日後如有需要，您隨時可以申請新的）。避免使用他人的 SED——您無法得知該 SED 的使用歷史或另一端是否有其他人可以存取。",
+          "options": {
+            "heading": "SED Owner Responsibilities",
+            "variant": "callout",
+            "colorScheme": "warning"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/ownerReadResponsibilities",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/describeConsultationNeeds",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "ownerAcknowledgement": {
+                        "properties": {
+                          "ownerReadResponsibilities": {
+                            "const": "I-Need-Consultation"
+                          }
+                        },
+                        "required": [
+                          "ownerReadResponsibilities"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ownerAcknowledgement"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/confirmNoSimultaneousConnection",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/describeReasonsWhy",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "ownerAcknowledgement": {
+                        "properties": {
+                          "confirmNoSimultaneousConnection": {
+                            "const": "My Use Case does not support"
+                          }
+                        },
+                        "required": [
+                          "confirmNoSimultaneousConnection"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ownerAcknowledgement"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/thirdPartyReceivingData",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/describeDataBeingTransmitted",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "ownerAcknowledgement": {
+                        "properties": {
+                          "thirdPartyReceivingData": {
+                            "const": "Yes"
+                          }
+                        },
+                        "required": [
+                          "thirdPartyReceivingData"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ownerAcknowledgement"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/newSed/properties/ownerAcknowledgement/properties/ndaNumber",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "newSed": {
+                    "properties": {
+                      "ownerAcknowledgement": {
+                        "properties": {
+                          "thirdPartyReceivingData": {
+                            "const": "Yes"
+                          }
+                        },
+                        "required": [
+                          "thirdPartyReceivingData"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "ownerAcknowledgement"
+                    ]
+                  }
+                },
+                "required": [
+                  "newSed"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area9",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Create-New-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Retire SED",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/retireSed/properties/sedToRetire",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/retireSed/properties/searchByIpAddress",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Exsmple : 10.225.75.150"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field16",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area8",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Retire-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Requestor Information",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestorInformation/properties/description",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestorInformation/properties/sedNumber",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestorInformation/properties/subnetRangeOrIp",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Update-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Requested Changes",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestedChanges/properties/updatePrimaryOwnerName",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestedChanges/properties/updateSecondaryOwner",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestedChanges/properties/changeMacAddress",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestedChanges/properties/changeToWithinSameLab",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/updateSed/properties/requestedChanges/properties/effectiveDate",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area7",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "requestType": {
+                "const": "Update-SED"
+              }
+            },
+            "required": [
+              "requestType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Firewall Request Type",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/firewallRequestType",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request-Firewall"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Firewall Request",
+      "elements": [
+        {
+          "type": "Label",
+          "text": "(A) Port Declaration – The specific port(s) to be opened or modified must be clearly stated (e.g., TCP-222, UDP-80)\n(B) Firewall Specification – The request must include:\n   * Source – The origin IP address or network range\n   * Destination – The target IP address or network range\n當使用者提交防火牆設定申請時，以下資訊為必填項目，必須完整提供：\n(A) 連接埠聲明（Port Declaration） – 必須明確指定需要開放或修改的連接埠（例如：TCP-222、UDP-80）\n(B) 防火牆規格（Firewall Specification） – 申請內容必須包含以下資訊：\n  *  來源（Source） – 來源 IP 位址或網段範圍\n  *  目的地（Destination） – 目標 IP 位址或網段範圍\n\n            **************** 請點擊 Add Item 以新增規則  ****************",
+          "options": {
+            "heading": "Following information is mandatory and must be provided:",
+            "variant": "callout",
+            "colorScheme": "warning"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Repeatable_List2",
+          "options": {
+            "variant": "dialog",
+            "detail": {
+              "type": "VerticalLayout",
+              "elements": [
+                {
+                  "type": "Group",
+                  "label": "PPF Template",
+                  "elements": [
+                    {
+                      "type": "HorizontalLayout",
+                      "label": "Columns",
+                      "elements": [
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/Text_Field8",
+                          "options": {
+                            "showUnfocusedDescription": true
+                          }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/Text_Field9",
+                          "options": {
+                            "showUnfocusedDescription": true
+                          }
+                        }
+                      ],
+                      "options": {
+                        "gridSpans": [
+                          6,
+                          6
+                        ]
+                      }
+                    },
+                    {
+                      "type": "HorizontalLayout",
+                      "label": "Columns",
+                      "elements": [
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/Text_Field10",
+                          "options": {
+                            "showUnfocusedDescription": true
+                          }
+                        },
+                        {
+                          "type": "Control",
+                          "scope": "#/properties/Text_Field11",
+                          "options": {
+                            "showUnfocusedDescription": true
+                          }
+                        }
+                      ],
+                      "options": {
+                        "gridSpans": [
+                          6,
+                          6
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "Control",
+                  "scope": "#/properties/Text_Area",
+                  "options": {
+                    "showUnfocusedDescription": true,
+                    "multiline": true
+                  }
+                }
+              ]
+            },
+            "labelRef": "#/properties/Text_Field9",
+            "listColumns": [
+              {
+                "field": "Text_Field9",
+                "label": "Source IP Address"
+              },
+              {
+                "field": "Text_Field11",
+                "label": "Destination IP Address"
+              }
+            ]
+          }
+        },
+        {
+          "type": "Group",
+          "label": "LAB Firewall Details",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/firewallRequest/properties/riskType",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firewallRequest/properties/labSpaceId",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firewallRequest/properties/labDescription",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/firewallRequest/properties/labBusinessJustification",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "networkService": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "networkService"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "allOf": [
+              {
+                "properties": {
+                  "networkService": {
+                    "const": "Request-Firewall"
+                  }
+                },
+                "required": [
+                  "networkService"
+                ]
+              },
+              {
+                "properties": {
+                  "firewallRequestType": {
+                    "const": "Firewall-Request"
+                  }
+                },
+                "required": [
+                  "firewallRequestType"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Report Firewall Issue",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/firewallIssue/properties/location",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field13",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "allOf": [
+              {
+                "properties": {
+                  "networkService": {
+                    "const": "Request-Firewall"
+                  }
+                },
+                "required": [
+                  "networkService"
+                ]
+              },
+              {
+                "properties": {
+                  "firewallRequestType": {
+                    "const": "Report-Firewall-Issue"
+                  }
+                },
+                "required": [
+                  "firewallRequestType"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Activate Port",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/portActive/properties/location",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/portActive/properties/toCableLabel",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/portActive/properties/knowSubnet",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Label",
+          "text": "請前往網路自動化平台查詢您的子網路 IP 位址",
+          "options": {
+            "heading": "Please go to the LANAMT to find your subnet IP",
+            "variant": "callout",
+            "colorScheme": "teal",
+            "link": {
+              "text": "LANAMT",
+              "href": "https://snaes.intel.com/NetworkAutomationPlatform/#/lanamt/subnet"
+            }
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "portActive": {
+                    "properties": {
+                      "knowSubnet": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "knowSubnet"
+                    ]
+                  }
+                },
+                "required": [
+                  "portActive"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/portActive/properties/desiredSubnet",
+          "options": {
+            "showUnfocusedDescription": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "portActive": {
+                    "properties": {
+                      "knowSubnet": {
+                        "const": "Yes"
+                      }
+                    },
+                    "required": [
+                      "knowSubnet"
+                    ]
+                  }
+                },
+                "required": [
+                  "portActive"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area6",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request-Port-Active"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Install Access Switch",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/switchInstallation/properties/location",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/switchInstallation/properties/description",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field18",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/switchInstallation/properties/productId",
+          "label": "Switch Model Name",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: Cisco C9300-48P-A"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/switchInstallation/properties/productId",
+          "label": "Switch Serial Number",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: FCW55688X5T"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/switchInstallation/properties/additionalDetails",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request-Access-Switch-Installation"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Reconnect System",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/location",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/description",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/systemHostName",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/macAddress",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/ipAddress",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/reconnectSystem/properties/securityComplianceAddressed",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area5",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request-Reconnect-System"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Reconfigure the network port",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/subnetInformation/properties/location",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/subnetInformation/properties/subnetIpMask",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field25",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area4",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Reconfigure the network port"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Request DHCP",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field21",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field20",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/dhcpMacAddress",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field17",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/dhcpHostName",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request DHCP Reservation"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "Request DNS",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field22",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field23",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Area2",
+          "options": {
+            "showUnfocusedDescription": true,
+            "multiline": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "networkService": {
+                "const": "Request DNS"
+              }
+            },
+            "required": [
+              "networkService"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

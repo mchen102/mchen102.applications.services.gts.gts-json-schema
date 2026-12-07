@@ -1,0 +1,201 @@
+{
+  "type": "VerticalLayout",
+  "elements": [
+    {
+      "type": "Step",
+      "label": "Support Type",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/supportType",
+          "options": {
+            "showUnfocusedDescription": true,
+            "variant": "cards"
+          }
+        }
+      ]
+    },
+    {
+      "type": "Step",
+      "label": "OS provision",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/wde/properties/Text_Field4",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: 12345678"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/wde/properties/Text_Field",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: 23F B067"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/wde/properties/Text_Field2",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: 23F B067"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/wde/properties/Text_Field3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: T6ARQL006767GWL, S4AR28825252XNM, W3AR55688175DVK"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/wde/properties/Additional_Notes",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "supportType": {
+                "const": "Host OS installation"
+              }
+            },
+            "required": [
+              "supportType"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Step",
+      "label": "CPT Support",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/cpt/properties/Text_Field",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Group",
+          "label": "ODM / OEM info",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field2",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field4",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field5",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field3",
+              "options": {
+                "showUnfocusedDescription": true
+              }
+            }
+          ]
+        },
+        {
+          "type": "Group",
+          "label": "Intel owner info",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field6",
+              "options": {
+                "showUnfocusedDescription": true,
+                "placeholder": "Example: 12355688"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Text_Field8",
+              "options": {
+                "showUnfocusedDescription": true,
+                "placeholder": "Example: 12345678, 10568452, 10452356...etc"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/cpt/properties/Date",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/cpt/properties/Text_Field7",
+          "options": {
+            "showUnfocusedDescription": true
+          }
+        },
+        {
+          "type": "Group",
+          "label": "CPT Policy & Rules",
+          "elements": [
+            {
+              "type": "Label",
+              "text": "Identified and engaged with the customer's engineer responsible for Cooperstown at customer site. "
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Checkbox"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Checkbox2"
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/cpt/properties/Checkbox3"
+            }
+          ]
+        }
+      ],
+      "rule": {
+        "effect": "SHOW",
+        "condition": {
+          "scope": "#",
+          "schema": {
+            "properties": {
+              "supportType": {
+                "const": "CooperStown (CPT)"
+              }
+            },
+            "required": [
+              "supportType"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

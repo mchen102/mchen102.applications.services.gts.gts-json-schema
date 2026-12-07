@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "System Relocation",
+  "additionalProperties": false,
+  "properties": {
+    "systemIdentifier": {
+      "type": "string",
+      "title": "System Hostname / Asset Tag / Board Serial Number",
+      "description": "Provide a unique identifier for the system to be relocated.",
+      "minLength": 1
+    },
+    "customerContact": {
+      "type": "string",
+      "title": "Main Contact / Coordination Contact (WWID)",
+      "description": "Name and work contact for move coordination, downtime approval and unresolved issues. Do not include credentials.",
+      "minLength": 8,
+      "maxLength": 8,
+      "pattern": "^[0-9]{8}$"
+    },
+    "baselineStatus": {
+      "type": "string",
+      "title": "Current boot / Functional Status",
+      "description": "State the known baseline before relocation; the lab will verify physical condition, boot, connectivity and POST status.",
+      "minLength": 1,
+      "enum": [
+        "Bootable",
+        "Not-Bootable",
+        "Unknown"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Bootable",
+          "label": "Bootable / functional"
+        },
+        {
+          "value": "Not-Bootable",
+          "label": "Not bootable / known functional issue"
+        },
+        {
+          "value": "Unknown",
+          "label": "Not verified / unknown"
+        }
+      ]
+    },
+    "knownIssues": {
+      "type": "string",
+      "title": "Known functional issues",
+      "description": "Describe the known boot or functional issues before relocation.",
+      "minLength": 1
+    },
+    "currentLocation": {
+      "type": "string",
+      "title": "Current system location",
+      "description": "Site, building, floor, lab room and rack / bench position, including rack unit if applicable.",
+      "minLength": 1
+    },
+    "destinationLocation": {
+      "type": "string",
+      "title": "Requested destination location",
+      "description": "Site, building, floor, lab room and exact rack / bench position where the system should be installed.",
+      "minLength": 1
+    },
+    "moveScope": {
+      "type": "string",
+      "title": "What needs to be relocated?",
+      "description": "Select the equipment scope so the lab can plan shutdown, transport and reconnection.",
+      "minLength": 1,
+      "enum": [
+        "System-Only",
+        "Complete-Setup"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "System-Only",
+          "label": "System-Only"
+        },
+        {
+          "value": "Complete-Setup",
+          "label": "Complete SUT and Associated Setup",
+          "subtitle": "Host, SUT, collateral boards, probes, cables and accessories"
+        }
+      ]
+    },
+    "authorizeRelocation": {
+      "type": "boolean",
+      "title": "I authorize the planned shutdown and relocation within the agreed downtime window.",
+      "description": "The lab must confirm scheduling, safe handling and destination readiness before execution."
+    },
+    "provideNonRoutineSupport": {
+      "type": "boolean",
+      "title": "I agree to provide an approved BKM or project / on-site support for non-routine requirements.",
+      "description": "The lab will follow its escalation path and reference a Debug ticket if unresolved post-move issues remain."
+    },
+    "Additional_Notes": {
+      "type": "string",
+      "title": "Additional Description",
+      "format": "html",
+      "description": "Optional additional constraints, reference links or project instructions. Do not include secrets."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "baselineStatus": {
+            "const": "Not-Bootable"
+          }
+        },
+        "required": [
+          "baselineStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "knownIssues"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "configurationChanges": {
+            "const": "Yes"
+          }
+        },
+        "required": [
+          "configurationChanges"
+        ]
+      },
+      "then": {
+        "required": [
+          "requestedChangeDetails",
+          "approvedChangeProcedure"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "systemIdentifier",
+    "customerContact",
+    "baselineStatus",
+    "currentLocation",
+    "destinationLocation",
+    "moveScope",
+    "authorizeRelocation",
+    "provideNonRoutineSupport"
+  ]
+}

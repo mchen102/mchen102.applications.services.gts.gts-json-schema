@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "properties": {
+    "Text_Area3": {
+      "type": "string",
+      "title": "Location of your system",
+      "minLength": 1
+    },
+    "Text_Area4": {
+      "type": "string",
+      "title": "Location of all the necessary key parts",
+      "minLength": 1
+    },
+    "Cards_Select2": {
+      "type": "string",
+      "title": "Do you need an OS on this SUT?",
+      "minLength": 1,
+      "enum": [
+        "Yes",
+        "No"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Yes",
+          "label": "Yes"
+        },
+        {
+          "value": "No",
+          "label": "No"
+        }
+      ]
+    },
+    "Text_Field3": {
+      "type": "string",
+      "title": "Download link / path of your image file",
+      "minLength": 1
+    },
+    "Text_Field4": {
+      "type": "string",
+      "title": "OS Login Account",
+      "minLength": 1
+    },
+    "Checkbox3": {
+      "type": "boolean",
+      "title": "I agree that any non-routine requests require the user to provide a BKM or on-site support."
+    },
+    "Checkbox2": {
+      "type": "boolean",
+      "title": "I confirm that I have provided all necessary information required, including but not limited to: specific requirements, system location, key parts location, environment variables, environment requirements, etc."
+    },
+    "Additional_Notes4": {
+      "type": "string",
+      "title": "Additional Description",
+      "format": "html",
+      "minLength": 1
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Board Ramp Up",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "Cards_Select2": {
+            "const": "option1"
+          }
+        },
+        "required": [
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Field3"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select": {
+            "const": "option1"
+          }
+        },
+        "required": [
+          "Cards_Select"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area3",
+          "Text_Area4",
+          "Cards_Select2"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "Checkbox3",
+    "Checkbox2",
+    "Additional_Notes4"
+  ]
+}

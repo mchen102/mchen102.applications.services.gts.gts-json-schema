@@ -1,0 +1,330 @@
+{
+  "type": "object",
+  "properties": {
+    "Cards_Select2": {
+      "type": "string",
+      "title": "Category of Rework Service",
+      "minLength": 1,
+      "enum": [
+        "Rework service",
+        "Rework Room Tool Issue & Material Shortage Report"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "Rework service",
+          "label": "Rework Request"
+        },
+        {
+          "value": "Rework Room Tool Issue & Material Shortage Report",
+          "label": "Rework Room Tool Issue & Material Shortage Report"
+        }
+      ]
+    },
+    "Cards_Select8": {
+      "type": "string",
+      "title": "Which Rework Room are you reporting the tool issue for?",
+      "description": "請選擇返工室 / Please select the Rework Room where the tool issue occurred.",
+      "minLength": 1,
+      "enum": [
+        "22F",
+        "21F"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "22F",
+          "label": "22F"
+        },
+        {
+          "value": "21F",
+          "label": "21F"
+        }
+      ]
+    },
+    "Cards_Select9": {
+      "type": "string",
+      "title": "Which Rework Bench are you reporting the tool issue for?",
+      "description": "請選擇 工作桌 / Please select the bench.",
+      "minLength": 1,
+      "enum": [
+        "B001",
+        "B002"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "B001",
+          "label": "B001"
+        },
+        {
+          "value": "B002",
+          "label": "B002"
+        }
+      ]
+    },
+    "Cards_Select10": {
+      "type": "string",
+      "title": "Which Rework Bench are you reporting the tool issue for?",
+      "description": "請選擇 工作桌 / Please select the bench.",
+      "minLength": 1,
+      "enum": [
+        "B066",
+        "B068",
+        "B069"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "B066",
+          "label": "B066"
+        },
+        {
+          "value": "B068",
+          "label": "B068"
+        },
+        {
+          "value": "B069",
+          "label": "B069"
+        }
+      ]
+    },
+    "Text_Area7": {
+      "type": "string",
+      "title": "Detail of the report",
+      "description": "請填寫回報的內容 / Please fill in the reported details.　　 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　\n　　　　　　　　　　　　　　　　　　　　　　　　example :　 　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　Soldering iron tip broken.　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　Hot air gun temperature cannot reach the set value.",
+      "minLength": 1
+    },
+    "Select": {
+      "type": "string",
+      "title": "Rework Instruction Provided",
+      "description": "請確認是否已附上清晰完整的rework指示，該文件應完整描述返工要求，無需額外補充資訊 / Confirm if a clear and complete rework instruction is attached. The document should fully describe the rework requirements with no additional information needed",
+      "minLength": 1,
+      "enum": [
+        "Yes",
+        "No"
+      ]
+    },
+    "Text_Area2": {
+      "type": "string",
+      "title": "Please describe the rework component(s) required",
+      "description": "example: [ stuff ] [ CAPC,X5R,0805,47.000UF,6.30V,+/- 20%\n] on [ C3D1 ]　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　example: [ replace ] [ RES,0402,1K,0.0625W,+/- 5%\n\n] on [ R8D14\n]",
+      "minLength": 1
+    },
+    "Additional_Notes3": {
+      "type": "string",
+      "title": "Detail  Rework Instructions",
+      "format": "html",
+      "minLength": 1
+    },
+    "Date2": {
+      "type": "string",
+      "title": "ETA Date",
+      "format": "date",
+      "description": "你希望什麼時候完成返工? / When would you like the work to be completed?"
+    },
+    "Checkbox3": {
+      "type": "boolean",
+      "title": "I am contract workers. ( CW )",
+      "description": "你是約聘員工嗎? / Are you contract workers?"
+    },
+    "Text_Field": {
+      "type": "string",
+      "title": "Sponser's WWID",
+      "description": "請提供你在Intel的主管的工號 / Please provide your Intel manager's WWID.",
+      "minLength": 1
+    },
+    "Checkbox": {
+      "type": "boolean",
+      "title": "Is your system too heavy or sensitive to be moved to the Rework Room?",
+      "description": "您返工的物品是否因過重或過於精密而無法移至返工室進行返工？如果勾選 ,  我們將會派工程師現場評估，如果確實不方便移動，會由工程師到你的bench進行返工 / The feasibility of moving an item for rework will be assessed by an engineer on-site; if moving it proves difficult, the engineer will come to your workbench to perform the rework."
+    },
+    "Text_Area4": {
+      "type": "string",
+      "title": "Work location",
+      "description": "你在哪個樓層及工作台工作？ / Which floor and bench are you working at?  ( ex : 22F B004 )",
+      "minLength": 1
+    },
+    "Text_Area5": {
+      "type": "string",
+      "title": "Justification for On-Bench Rework",
+      "description": "請說明為何需要在返工室外的bench進行返工 / Please explain why the rework was performed at a bench outside the rework room. ( ex : The server is too heavy. )",
+      "minLength": 1
+    },
+    "Checkbox2": {
+      "type": "boolean",
+      "title": "I confirm that I will deliver the board to the Rework Room after submitting the ticket",
+      "description": "我確認將在提交工單後，將板卡送至最近的返工室 / I confirm that I will deliver the board to the nearest rework room after submitting the ticket."
+    },
+    "Cards_Select": {
+      "type": "string",
+      "title": "Rework room",
+      "description": "申請人可將板卡送至離你最近的 22樓/21樓 共用返工室 以進行後續的返工作業。",
+      "enum": [
+        "22F B004",
+        "21 B067"
+      ],
+      "x-enumOptions": [
+        {
+          "value": "22F B004",
+          "label": "22F B004",
+          "subtitle": "contact : Wang,DarryX"
+        },
+        {
+          "value": "21 B067",
+          "label": "21 B067",
+          "subtitle": "contact : Chiu, SylasX"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "Cards_Select2": {
+            "const": "Rework Room Tool Issue & Material Shortage Report"
+          }
+        },
+        "required": [
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Cards_Select8",
+          "Text_Area7"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select8": {
+            "const": "option1"
+          },
+          "Cards_Select2": {
+            "const": "Rework Room Tool Issue & Material Shortage Report"
+          }
+        },
+        "required": [
+          "Cards_Select8",
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Cards_Select9"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select8": {
+            "const": "option2"
+          },
+          "Cards_Select2": {
+            "const": "Rework Room Tool Issue & Material Shortage Report"
+          }
+        },
+        "required": [
+          "Cards_Select8",
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Cards_Select10"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Cards_Select2": {
+            "const": "Rework service"
+          }
+        },
+        "required": [
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "properties": {
+          "Checkbox2": {
+            "const": true
+          }
+        },
+        "required": [
+          "Select",
+          "Additional_Notes3",
+          "Checkbox2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Select": {
+            "const": "No"
+          },
+          "Cards_Select2": {
+            "const": "Rework service"
+          }
+        },
+        "required": [
+          "Select",
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area2"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Checkbox3": {
+            "const": true
+          },
+          "Cards_Select2": {
+            "const": "Rework service"
+          }
+        },
+        "required": [
+          "Checkbox3",
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Field"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "Checkbox": {
+            "const": true
+          },
+          "Cards_Select2": {
+            "const": "Rework service"
+          }
+        },
+        "required": [
+          "Checkbox",
+          "Cards_Select2"
+        ]
+      },
+      "then": {
+        "required": [
+          "Text_Area4",
+          "Text_Area5"
+        ]
+      }
+    }
+  ],
+  "required": [
+    "Cards_Select2"
+  ]
+}
