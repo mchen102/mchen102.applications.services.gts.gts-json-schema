@@ -97,6 +97,9 @@
     }
   ],
   "required": [
+    "Text_Area3",
+    "Text_Area4",
+    "Text_Field3",
     "Checkbox3",
     "Checkbox2",
     "Additional_Notes4"
