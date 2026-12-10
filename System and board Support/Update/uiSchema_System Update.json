@@ -33,7 +33,7 @@
           "scope": "#/properties/Text_Area2",
           "options": {
             "showUnfocusedDescription": true,
-            "placeholder": "Where're the system or necessary key parts?",
+            "placeholder": "Where're the necessary key parts?",
             "multiline": true
           }
         }
@@ -74,31 +74,6 @@
           "options": {
             "showUnfocusedDescription": true,
             "variant": "cards"
-          }
-        },
-        {
-          "type": "Control",
-          "scope": "#/properties/Text_Area5",
-          "options": {
-            "showUnfocusedDescription": true,
-            "placeholder": "Find user xxx to get the disk / Disk is at 23F B456 Table",
-            "multiline": true
-          },
-          "rule": {
-            "effect": "SHOW",
-            "condition": {
-              "scope": "#",
-              "schema": {
-                "properties": {
-                  "Cards_Select_For_OS_Install_Check_Have_Disk": {
-                    "const": "No"
-                  }
-                },
-                "required": [
-                  "Cards_Select_For_OS_Install_Check_Have_Disk"
-                ]
-              }
-            }
           }
         },
         {
@@ -153,6 +128,34 @@
           }
         },
         {
+          "type": "Control",
+          "scope": "#/properties/Text_Area5",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Find user xxx to get the disk / Disk is at 23F B456 Table",
+            "multiline": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select_For_OS_Install_Check_Have_Disk": {
+                    "enum": [
+                      "No",
+                      "Don't have available disk"
+                    ]
+                  }
+                },
+                "required": [
+                  "Cards_Select_For_OS_Install_Check_Have_Disk"
+                ]
+              }
+            }
+          }
+        },
+        {
           "type": "Group",
           "label": "Operating System info",
           "elements": [
@@ -167,7 +170,8 @@
               "type": "Control",
               "scope": "#/properties/Text_Field2",
               "options": {
-                "showUnfocusedDescription": true
+                "showUnfocusedDescription": true,
+                "placeholder": "Hostname of the OS"
               }
             },
             {
@@ -241,6 +245,54 @@
             "showUnfocusedDescription": true,
             "placeholder": "The location of your system. EX: 23F B67 Left",
             "multiline": true
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select3": {
+                    "enum": [
+                      "Onboard a new system to iConsole",
+                      "Re-onboard a existing iConsole system record",
+                      "Offboard system record from iConsole"
+                    ]
+                  }
+                },
+                "required": [
+                  "Cards_Select3"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/Text_Field3",
+          "options": {
+            "showUnfocusedDescription": true,
+            "placeholder": "Example: VAO255688067"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#",
+              "schema": {
+                "properties": {
+                  "Cards_Select3": {
+                    "enum": [
+                      "Onboard a new system to iConsole",
+                      "Re-onboard a existing iConsole system record",
+                      "Offboard system record from iConsole"
+                    ]
+                  }
+                },
+                "required": [
+                  "Cards_Select3"
+                ]
+              }
+            }
           }
         },
         {
@@ -248,7 +300,7 @@
           "scope": "#/properties/Text_Field8",
           "options": {
             "showUnfocusedDescription": true,
-            "placeholder": "Example: TW00116L01H0067"
+            "placeholder": "Find the yellow sticker on your system mainboard. Example: TW00116L01H0067"
           },
           "rule": {
             "effect": "SHOW",
@@ -259,7 +311,9 @@
                   "Cards_Select3": {
                     "enum": [
                       "option2",
-                      "option3"
+                      "option3",
+                      "Offboard system record from iConsole",
+                      "Re-onboard a existing iConsole system record"
                     ]
                   }
                 },

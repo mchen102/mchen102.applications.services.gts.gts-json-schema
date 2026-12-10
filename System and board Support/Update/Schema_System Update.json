@@ -73,14 +73,14 @@
         }
       ]
     },
+    "Checkbox": {
+      "type": "boolean",
+      "title": "I acknowledge"
+    },
     "Text_Area5": {
       "type": "string",
       "title": "Location of the disk",
       "minLength": 1
-    },
-    "Checkbox": {
-      "type": "boolean",
-      "title": "I acknowledge"
     },
     "Text_Field": {
       "type": "string",
@@ -131,6 +131,12 @@
       "type": "string",
       "title": "Location of your system",
       "minLength": 1
+    },
+    "Text_Field3": {
+      "type": "string",
+      "title": "System Mainboard S/N",
+      "minLength": 10,
+      "pattern": "^[A-Za-z0-9]+$"
     },
     "Text_Field8": {
       "type": "string",
@@ -283,6 +289,17 @@
   ],
   "required": [
     "Cards_Select",
+    "Text_Area",
+    "Text_Area2",
+    "Text_Area6",
+    "Cards_Select_For_OS_Install_Check_Have_Disk",
+    "Checkbox",
+    "Text_Area5",
+    "Text_Field",
+    "Text_Field2",
+    "Text_Area7",
+    "Text_Field3",
+    "Text_Field8",
     "Checkbox3",
     "Checkbox2"
   ]
